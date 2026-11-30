@@ -274,14 +274,13 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
   /* Aparición al hacer scroll (las clases las pone el script) */
   .rv { opacity: 0; translate: 0 22px; transition: opacity .55s ease var(--d,0s), translate .55s cubic-bezier(.2,.7,.2,1) var(--d,0s); }
   .rv.in { opacity: 1; translate: 0 0; }
-  /* "Ver más" por fases. Cierre: 1) se desvanece el contenido, 2) se pliega el panel vacío */
+  /* "Ver más" por fases. El cierre es inmediato, sin animación */
   .more { interpolate-size: allow-keywords; }
   /* Recorta solo arriba y abajo: las flechas del carrusel sobresalen por los lados */
-  .more::details-content { block-size: 0; clip-path: inset(0 -90px); transition: block-size .22s ease-in-out .14s, content-visibility .22s .14s allow-discrete; }
+  .more::details-content { block-size: 0; clip-path: inset(0 -90px); }
   .more[open]::details-content { block-size: auto; transition: block-size .28s ease-out, content-visibility .28s allow-discrete; }
-  .more .mb > * { opacity: 0; transition: opacity .14s ease; }
   /* Apertura: se despliega el panel vacío y aparecen las secciones en orden (las esperas, --t, las pone el script) */
-  .more[open] .mb > * { opacity: 1; animation: aparece .3s ease var(--t, .3s) backwards; }
+  .more[open] .mb > * { animation: aparece .3s ease var(--t, .3s) backwards; }
   /* El esquema se descubre de izquierda a derecha, con el borde suave */
   .more[open] .mb > .arch { -webkit-mask: linear-gradient(90deg, #000 40%, transparent 60%) 0 0 / 250% 100% no-repeat; mask: linear-gradient(90deg, #000 40%, transparent 60%) 0 0 / 250% 100% no-repeat; animation: barrido 1.1s cubic-bezier(.4,0,.4,1) .3s backwards; }
   @keyframes barrido { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
@@ -291,6 +290,9 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
   .more[open] .mb .track { -webkit-mask: linear-gradient(180deg, #000 40%, transparent 60%) 0 0 / 100% 250% no-repeat; mask: linear-gradient(180deg, #000 40%, transparent 60%) 0 0 / 100% 250% no-repeat; animation: persiana 1.4s cubic-bezier(.4,0,.5,1) calc(var(--t, .3s) + .15s) backwards; }
   @keyframes persiana { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
   @keyframes desliza { from { opacity: 0; translate: -10px 0; } to { opacity: 1; translate: 0 0; } }
+  /* Destello en el nombre del proyecto que se acaba de cerrar */
+  .project h3.destello { animation: destello 1.6s ease-out; }
+  @keyframes destello { 18%, 50% { color: var(--accent); text-shadow: 0 0 8px rgba(227,185,60,.75), 0 0 22px rgba(227,185,60,.45); } }
   /* Un punto recorre las flechas en orden y se resalta la frase de ese paso */
   .more[open] .c4 .aw i { animation: vuelve4 14.0s linear infinite both; animation-delay: calc(var(--i) * 3.5s + .8s); }
   .more[open] .c4 .ac:not(.ida) .aw i { animation-name: viaja4; }
@@ -519,6 +521,23 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
     });
     /* El recorrido del esquema empieza cuando ya está todo desplegado */
     mb.style.setProperty('--fin', (t + 0.35).toFixed(2) + 's');
+  });
+})();
+
+/* Al cerrar un proyecto (con cualquiera de los dos botones), destello en su nombre */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.more'), function (d) {
+    var name = d.closest('.project').querySelector('h3');
+    d.addEventListener('toggle', function () {
+      name.classList.remove('destello');
+      if (d.open) return;
+      /* Al cerrar sin animación, el navegador no actualiza lo oculto: hay que forzarlo
+         para que las animaciones de apertura vuelvan a empezar la próxima vez */
+      Array.prototype.forEach.call(d.querySelectorAll('.mb, .mb *'), function (el) { void getComputedStyle(el).animationName; });
+      void name.offsetWidth; /* reinicia la animación si se repite */
+      name.classList.add('destello');
+    });
+    name.addEventListener('animationend', function () { name.classList.remove('destello'); });
   });
 })();
 
