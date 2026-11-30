@@ -127,6 +127,26 @@ section { padding: 64px 0 0; }
 .project .gp { display: inline-block; line-height: 0; }
 .project .gp img { height: 44px; width: auto; display: block; }
 .project .go:hover { background: #cbd5e1; border-color: #cbd5e1; }
+.project .go.alt { background: transparent; border-color: var(--accent); color: var(--accent); }
+.project .go.alt:hover { background: var(--accent); color: var(--bg); }
+
+/* Reproductor de la demo */
+.player { width: min(1100px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 24px); padding: 0; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.player::backdrop { background: rgba(3,6,10,.85); }
+.player .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; font-weight: 600; font-size: 14px; }
+.player button { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; }
+.player button:hover { color: var(--accent); }
+.player video { display: block; width: 100%; height: auto; max-height: calc(100vh - 90px); aspect-ratio: 16 / 9; background: #000; }
+/* El hueco de la barra de desplazamiento se reserva siempre, para que la página no se mueva al bloquearla */
+html { scrollbar-gutter: stable; }
+html:has(.player[open]) { overflow: hidden; }
+/* Al abrir, el reproductor crece desde el botón "Ver demo" (--dx y --dy los pone el script) */
+@media (prefers-reduced-motion: no-preference) {
+  .player[open] { animation: abre-demo .38s cubic-bezier(.2,.8,.2,1); }
+  .player[open]::backdrop { animation: abre-fondo .38s ease; }
+}
+@keyframes abre-demo { from { opacity: 0; translate: var(--dx, 0) var(--dy, 0); scale: .12; } 35% { opacity: 1; } }
+@keyframes abre-fondo { from { opacity: 0; } }
 
 
 /* Texto de color: se pinta como máscara (siempre en escala de grises) para evitar bordes de color */
@@ -385,7 +405,7 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
       <article class="project">
         <div class="n">01</div>
         <div>
-          <div class="ph"><h3>API REST Bancaria</h3><a class="go" href="https://github.com/angelbelzunce/mini-banco">Ver código</a></div>
+          <div class="ph"><h3>API REST Bancaria</h3><a class="go" href="https://github.com/angelbelzunce/mini-banco">Ver código</a><a class="go alt" data-demo href="mini-banco-demo.mp4">Ver demo</a></div>
           <p>Backend de un banco sencillo con tres microservicios: autenticación, cuentas y notificaciones. Los usuarios inician sesión, hacen transferencias entre cuentas y cada operación genera una notificación.</p>
           <p class="tech">Java · Spring Boot · Spring Security · JWT · PostgreSQL · Kafka · Docker</p>
         </div>
@@ -453,6 +473,10 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
     </section>
   </div>
 </main>
+<dialog class="player" aria-label="Demo de la API REST Bancaria">
+  <div class="bar"><span>Demo · API REST Bancaria</span><button type="button" aria-label="Cerrar">&times;</button></div>
+  <video controls muted playsinline preload="none"></video>
+</dialog>
 
 <footer>© 2026 Ángel Belzunce</footer>
 <script>
@@ -539,6 +563,33 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
     });
     name.addEventListener('animationend', function () { name.classList.remove('destello'); });
   });
+})();
+
+/* "Ver demo": reproduce el vídeo sin salir de la página. Sin soporte, el enlace abre el vídeo */
+(function () {
+  var dlg = document.querySelector('.player');
+  if (!dlg || !dlg.showModal) return;
+  var video = dlg.querySelector('video');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-demo]'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      /* El vídeo solo se descarga al pulsar el botón */
+      if (!video.getAttribute('src')) video.src = a.getAttribute('href');
+      video.currentTime = 0;
+      dlg.showModal();
+      /* Distancia del centro de la ventana al centro del botón: punto de partida de la animación */
+      var from = a.getBoundingClientRect();
+      var w = dlg.offsetWidth, h = dlg.offsetHeight;
+      dlg.style.setProperty('--dx', (from.left + from.width / 2 - dlg.offsetLeft - w / 2) + 'px');
+      dlg.style.setProperty('--dy', (from.top + from.height / 2 - dlg.offsetTop - h / 2) + 'px');
+      var play = video.play();
+      if (play) play.catch(function () {});
+    });
+  });
+  dlg.querySelector('button').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); /* clic fuera */
+  dlg.addEventListener('close', function () { video.pause(); });
 })();
 
 /* Aparición progresiva al hacer scroll, una sola vez */
