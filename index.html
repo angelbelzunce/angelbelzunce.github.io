@@ -405,7 +405,7 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
       <article class="project">
         <div class="n">01</div>
         <div>
-          <div class="ph"><h3>API REST Bancaria</h3><a class="go" href="https://github.com/angelbelzunce/mini-banco">Ver código</a><a class="go alt" data-demo href="mini-banco-demo.mp4">Ver demo</a></div>
+          <div class="ph"><h3>API REST Bancaria</h3><a class="go" href="https://github.com/angelbelzunce/mini-banco">Ver código</a><a class="go alt" data-demo data-title="API REST Bancaria" href="mini-banco-demo.mp4">Ver demo</a></div>
           <p>Backend de un banco sencillo con tres microservicios: autenticación, cuentas y notificaciones. Los usuarios inician sesión, hacen transferencias entre cuentas y cada operación genera una notificación.</p>
           <p class="tech">Java · Spring Boot · Spring Security · JWT · PostgreSQL · Kafka · Docker</p>
         </div>
@@ -414,7 +414,7 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
       <article class="project">
         <div class="n">02</div>
         <div>
-          <div class="ph"><h3>API REST Gastos Compartidos</h3></div>
+          <div class="ph"><h3>API REST Gastos Compartidos</h3><a class="go alt" data-demo data-title="API REST Gastos Compartidos" href="gastos-compartidos-demo.mp4">Ver demo</a></div>
           <p>Permite repartir gastos en grupo: los usuarios crean grupos, invitan a otras personas y registran los pagos de cada miembro.</p>
           <p class="tech">Java · Spring Boot · JPA · PostgreSQL</p>
         </div>
@@ -473,8 +473,8 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
     </section>
   </div>
 </main>
-<dialog class="player" aria-label="Demo de la API REST Bancaria">
-  <div class="bar"><span>Demo · API REST Bancaria</span><button type="button" aria-label="Cerrar">&times;</button></div>
+<dialog class="player" aria-label="Demo del proyecto">
+  <div class="bar"><span>Demo</span><button type="button" aria-label="Cerrar">&times;</button></div>
   <video controls muted playsinline preload="none"></video>
 </dialog>
 
@@ -575,7 +575,8 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       /* El vídeo solo se descarga al pulsar el botón */
-      if (!video.getAttribute('src')) video.src = a.getAttribute('href');
+      dlg.querySelector('.bar span').textContent = 'Demo · ' + a.getAttribute('data-title');
+      if (video.getAttribute('src') !== a.getAttribute('href')) video.src = a.getAttribute('href');
       video.currentTime = 0;
       dlg.showModal();
       /* Distancia del centro de la ventana al centro del botón: punto de partida de la animación */
