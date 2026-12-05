@@ -61,6 +61,8 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 nav { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 4px; }
 nav a { text-decoration: none; font-size: 14px; color: var(--muted); padding: 6px 12px; border-radius: 8px; }
 nav a:hover { color: var(--ink); }
+@media (max-width: 560px) { nav a { padding: 6px 7px; font-size: 13.5px; } }
+@media (max-width: 380px) { nav a { padding: 6px 4px; font-size: 13px; } }
 nav a.cv { color: var(--bg); background: var(--accent); font-weight: 600; margin-left: 8px; }
 nav a.cv:hover { background: #f1d276; }
 
@@ -77,6 +79,9 @@ h1 span { color: var(--accent); }
 .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 14.5px; text-decoration: none; border: 1px solid var(--line); }
 .btn, .btn.primary, .btn.ghost { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .btn:hover { background: #cbd5e1; border-color: #cbd5e1; }
+.btn-ic { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .2s, color .2s, transform .2s; }
+.btn-ic:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.btn-ic svg { width: 22px; height: 22px; fill: currentColor; }
 .icons { display: flex; gap: 8px; margin-left: 6px; }
 .icons a { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); }
 .icons a:hover { border-color: var(--accent); color: var(--accent); }
@@ -92,27 +97,48 @@ h1 span { color: var(--accent); }
 
 /* Secciones */
 section { padding: 64px 0 0; }
+/* Al saltar desde el menú, deja aire bajo la cabecera fija */
+section { scroll-margin-top: 40px; }
+.contact { scroll-margin-top: 0; }
+@media (max-width: 690px) { section { scroll-margin-top: 84px; } .contact { scroll-margin-top: 50px; } }
 .label { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 28px; }
 .label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .two { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; }
 .about p:not(.label) { margin: 0; font-size: 19px; line-height: 1.7; max-width: 28em; }
-.tgroup { margin-bottom: 28px; }
-.tgroup h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 16px; min-height: 16px; }
+.tgroup { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px 28px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); }
+.tgroup:last-child { padding-bottom: 0; }
+.tgroup.basico { margin-top: 18px; border-top-color: rgba(227,185,60,.35); }
+.tgroup.basico .tgh h3 { color: var(--muted); }
+.label + .tgroup { border-top: 0; padding-top: 4px; }
+.tgh h3 { font-size: 17px; line-height: 1.3; font-weight: 700; margin: 0; letter-spacing: -.01em; padding-top: 6px; }
+.tgh p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .chips li { font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); }
 .chips.base li { border-color: rgba(227,185,60,.5); color: var(--accent); }
 
-.techs { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 14px; list-style: none; margin: 0; padding: 0; }
-.techs li { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-.techs .ico { width: 72px; height: 72px; border-radius: 18px; background: #f1f5f9; display: grid; place-items: center; border: 1px solid var(--line); transition: transform .2s; }
+.techs { display: flex; flex-wrap: wrap; gap: 16px 12px; list-style: none; margin: 0; padding: 0; }
+.techs li { width: 96px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.techs .ico { width: 60px; height: 60px; border-radius: 15px; background: #f1f5f9; display: grid; place-items: center; border: 1px solid var(--line); transition: transform .2s; }
 .techs li:hover .ico { transform: translateY(-3px); }
-.techs .ico img { width: 40px; height: 40px; object-fit: contain; display: block; }
-.techs .tn { font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.techs .ico img { width: 34px; height: 34px; object-fit: contain; display: block; }
+.techs .tn { font-size: 13px; font-weight: 600; line-height: 1.3; }
+
+/* Formación y experiencia */
+.trayecto { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; }
+.tcol h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 18px; }
+.item { position: relative; margin-left: 4px; padding: 0 0 26px 22px; border-left: 1px solid var(--line); }
+.item:last-child { padding-bottom: 0; }
+.item::before { content: ""; position: absolute; left: -4px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.item h4 { margin: 0; font-size: 18px; line-height: 1.35; letter-spacing: -.01em; }
+.item h4 .est { font-weight: 400; letter-spacing: 0; }
+.item .when { margin: 4px 0 0; font-family: var(--mono); font-size: 12.5px; color: var(--accent); }
+.item .where { margin: 2px 0 0; font-size: 14.5px; color: var(--muted); }
+.est { display: inline-block; margin-left: 8px; padding: 1px 9px; border: 1px solid rgba(227,185,60,.5); border-radius: 999px; font-family: var(--mono); font-size: 11.5px; color: var(--accent); vertical-align: 1px; }
+.item p:not(.when):not(.where) { margin: 8px 0 0; font-size: 15px; color: var(--muted); max-width: 34em; }
 
 /* Proyectos */
 .project { display: grid; grid-template-columns: 56px minmax(0, 1fr) 400px; gap: 8px 28px; align-items: center; padding: 36px 0; border-top: 1px solid var(--line); }
 .label + .project { border-top: 0; }
-.project:last-child { border-bottom: 1px solid var(--line); }
 .project .n { font-family: var(--mono); font-size: 30px; font-weight: 500; color: var(--line); line-height: 1.2; transition: color .2s; }
 .project:hover .n { color: var(--accent); }
 .ph { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin: 0 0 8px; }
@@ -267,7 +293,8 @@ section { padding: 64px 0 0; }
 footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-align: center; }
 
 @media (max-width: 860px) {
-  .hero .wrap, .two { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero .wrap, .two, .trayecto { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .tgroup { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .foto { order: -1; width: 190px; justify-self: start; margin: 0; }
   .hero .wrap { padding-top: 40px; padding-bottom: 0; }
   .project { grid-template-columns: minmax(0, 1fr); }
@@ -350,12 +377,12 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
       <div class="hicons">
               <a class="ic" href="https://github.com/angelbelzunce" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
               <a class="ic" href="https://linkedin.com/in/angelbelzunce" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-              <a class="dl" href="CV_Angel_Belzunce.pdf" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11"/></svg><span class="t">Descargar CV (pdf)</span></a>
             </div>
     </div>
     <nav aria-label="Secciones">
       <a href="#tecnologias">Tecnologías</a>
       <a href="#proyectos">Proyectos</a>
+      <a href="#trayectoria">Experiencia</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -371,7 +398,8 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
         <p class="role">Desarrollador backend</p>
         <p class="lead">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma, dedicado al desarrollo backend con Java y Spring Boot. Diseño APIs bien estructuradas, con datos consistentes y pruebas automáticas. Además del backend, he creado aplicaciones móviles con Flutter y Firebase, encargándome de todo el proceso, desde el diseño hasta la publicación.</p>
         <div class="actions">
-          <a class="btn primary" href="#proyectos">Ver proyectos</a>
+          <a class="btn-ic" href="https://github.com/angelbelzunce" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+          <a class="btn-ic" href="https://linkedin.com/in/angelbelzunce" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
           <a class="btn ghost" href="#contacto">Contacto</a>
         </div>
       </div>
@@ -384,16 +412,20 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
       <section id="tecnologias">
         <p class="label">Tecnologías</p>
         <div class="tgroup">
-          <h3>Base</h3>
-          <ul class="techs"><li><span class="ico"><img src="img/icons/java.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Java</span></li><li><span class="ico"><img src="img/icons/springboot.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Spring Boot</span></li><li><span class="ico"><img src="img/icons/spring-data.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Spring Data JPA</span></li><li><span class="ico"><img src="img/icons/postgresql.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">PostgreSQL</span></li><li><span class="ico"><img src="img/icons/mysql.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">MySQL</span></li><li><span class="ico"><img src="img/icons/mongodb.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">MongoDB</span></li><li><span class="ico"><img src="img/icons/git.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Git</span></li></ul>
+          <div class="tgh"><h3>Lenguajes y frameworks</h3></div>
+          <ul class="techs"><li><span class="ico"><img src="img/icons/java.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Java</span></li><li><span class="ico"><img src="img/icons/springboot.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Spring Boot</span></li><li><span class="ico"><img src="img/icons/spring-data.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Spring Data JPA</span></li><li><span class="ico"><img src="img/icons/flutter.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Flutter</span></li></ul>
         </div>
         <div class="tgroup">
-          <h3>Calidad y entrega</h3>
-          <ul class="techs"><li><span class="ico"><img src="img/icons/junit.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">JUnit</span></li><li><span class="ico"><img src="img/icons/mockito.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Mockito</span></li><li><span class="ico"><img src="img/icons/testcontainers.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Testcontainers</span></li><li><span class="ico"><img src="img/icons/docker.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Docker</span></li><li><span class="ico"><img src="img/icons/githubactions.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">GitHub Actions</span></li><li><span class="ico"><img src="img/icons/kafka.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Kafka</span></li></ul>
+          <div class="tgh"><h3>Bases de datos y mensajería</h3></div>
+          <ul class="techs"><li><span class="ico"><img src="img/icons/postgresql.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">PostgreSQL</span></li><li><span class="ico"><img src="img/icons/mysql.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">MySQL</span></li><li><span class="ico"><img src="img/icons/firebase.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Firebase</span></li><li><span class="ico"><img src="img/icons/kafka.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Kafka</span></li></ul>
         </div>
         <div class="tgroup">
-          <h3>Full stack</h3>
-          <ul class="techs"><li><span class="ico"><img src="img/icons/flutter.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Flutter</span></li><li><span class="ico"><img src="img/icons/firebase.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Firebase</span></li><li><span class="ico"><img src="img/icons/kotlin.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Kotlin</span></li><li><span class="ico"><img src="img/icons/jetpackcompose.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Jetpack Compose</span></li></ul>
+          <div class="tgh"><h3>Calidad y entrega</h3></div>
+          <ul class="techs"><li><span class="ico"><img src="img/icons/junit.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">JUnit</span></li><li><span class="ico"><img src="img/icons/mockito.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Mockito</span></li><li><span class="ico"><img src="img/icons/testcontainers.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Testcontainers</span></li><li><span class="ico"><img src="img/icons/docker.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Docker</span></li><li><span class="ico"><img src="img/icons/githubactions.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">GitHub Actions</span></li><li><span class="ico"><img src="img/icons/git.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Git</span></li></ul>
+        </div>
+        <div class="tgroup basico">
+          <div class="tgh"><h3>Conocimientos básicos</h3></div>
+          <ul class="techs"><li><span class="ico"><img src="img/icons/kotlin.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Kotlin</span></li><li><span class="ico"><img src="img/icons/jetpackcompose.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Jetpack Compose</span></li><li><span class="ico"><img src="img/icons/mongodb.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">MongoDB</span></li><li><span class="ico"><img src="img/icons/python.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">Python</span></li><li><span class="ico"><img src="img/icons/html5.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">HTML</span></li><li><span class="ico"><img src="img/icons/css3.svg" alt="" width="40" height="40" loading="lazy"></span><span class="tn">CSS</span></li></ul>
         </div>
       </section>
     </div>
@@ -449,6 +481,40 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
       </article>
     </section>
 
+    <section id="trayectoria">
+      <p class="label">Formación y experiencia</p>
+      <div class="trayecto">
+        <div class="tcol">
+          <h3>Experiencia</h3>
+          <div class="item">
+            <h4>Netasesor S.L.</h4>
+            <p class="when">mar. 2026 – jun. 2026</p>
+            <p class="where">Prácticas de desarrollo · Palos de la Frontera, Huelva</p>
+            <p>Aplicaciones de gestión interna para una asesoría integral (fiscal, laboral y contable) con PHP, JavaScript, HTML y CSS. Desarrollo con Antigravity y control de versiones con Git y GitHub.</p>
+          </div>
+          <div class="item">
+            <h4>Administración y gestión de negocios</h4>
+            <p class="when">17 años</p>
+            <p class="where">Inmobiliario, agrícola y comercial</p>
+            <p>Gestión integral, trato directo con clientes y autonomía.</p>
+          </div>
+        </div>
+        <div class="tcol">
+          <h3>Formación</h3>
+          <div class="item">
+            <h4>Técnico Superior en Desarrollo de Aplicaciones Multiplataforma <span class="est">Nota media: 9,11</span></h4>
+            <p class="when">2024 – 2026</p>
+            <p class="where">IES Padre José Miravent, Isla Cristina</p>
+          </div>
+          <div class="item">
+            <h4>Idiomas</h4>
+            <p class="where">Español · nativo</p>
+            <p class="where">Inglés · B1 <span class="est">En formación</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="contacto" class="contact">
       <h2>¿Hablamos?</h2>
       <p>Cuéntame qué necesitas y te respondo lo antes posible.</p>
@@ -466,7 +532,6 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
       <div class="links">
         <a href="https://github.com/angelbelzunce">GitHub</a>
         <a href="https://linkedin.com/in/angelbelzunce">LinkedIn</a>
-        <a href="CV_Angel_Belzunce.pdf">Currículum (PDF)</a>
       </div>
     </section>
   </div>
@@ -607,7 +672,7 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
     });
   }, { rootMargin: '0px 0px -6% 0px' });
   function add(el, d) { el.style.setProperty('--d', d + 's'); el.classList.add('rv'); io.observe(el); }
-  Array.prototype.forEach.call(document.querySelectorAll('.label, .project, .contact h2, .contact > p, .cform, .contact .links, .tgroup h3'), function (el) { add(el, 0); });
+  Array.prototype.forEach.call(document.querySelectorAll('.label, .project, .contact h2, .contact > p, .cform, .contact .links, .tgh, .tcol h3, .item'), function (el) { add(el, 0); });
   Array.prototype.forEach.call(document.querySelectorAll('.techs'), function (ul) {
     Array.prototype.forEach.call(ul.children, function (li, i) { add(li, i * 0.06); });
   });
