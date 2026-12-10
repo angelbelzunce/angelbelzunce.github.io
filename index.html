@@ -293,6 +293,14 @@ section { scroll-margin-top: 40px; }
 .contact .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin-top: 28px; color: var(--muted); }
 .contact .links a:hover { color: var(--accent); }
 
+@media (min-width: 861px) {
+  .hero .wrap { row-gap: 0; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); }
+  .hero .wrap > div:first-child { display: contents; }
+  .idn { grid-column: 1; grid-row: 1; }
+  .idn .loc { margin-bottom: 0; }
+  .rest { grid-column: 1; grid-row: 2; margin-top: 22px; }
+  .hero .foto { grid-column: 2; grid-row: 1; align-self: stretch; height: 0; min-height: calc(100% + 20px); width: 100%; max-width: 350px; object-fit: cover; object-position: 50% 0; margin: -34px 0 14px 16px; }
+}
 footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-align: center; }
 
 @media (max-width: 860px) {
@@ -396,11 +404,14 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
   <div class="hero" id="inicio">
     <div class="wrap">
       <div>
+        <div class="idn">
         <div class="namerow">
           <h1>Ángel<br>Belzunce</h1>
         </div>
         <p class="role">Desarrollador backend</p>
         <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Huelva, España</p>
+        </div>
+        <div class="rest">
         <p class="lead" style="margin-bottom:14px">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma, orientado al desarrollo backend con Java y Spring Boot. Diseño APIs REST seguras y bien estructuradas, con datos consistentes y pruebas automáticas. Completo mi perfil con una app móvil en Flutter y Firebase que diseñé, desarrollé y publiqué en Google Play.</p>
         <p class="lead">Llego al desarrollo tras 17 años gestionando negocios en tres sectores: inmobiliario, agrícola y comercio. De esa etapa traigo autonomía, organización del trabajo y trato directo con clientes.</p>
         <div class="actions">
@@ -413,6 +424,7 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
               <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
             </button>
           </div>
+        </div>
         </div>
       </div>
       <img class="foto" src="img/foto.webp" width="477" height="523" alt="Foto de Ángel Belzunce" decoding="async">
@@ -715,6 +727,7 @@ try { console.log('%c🦇 ¿Mirando por debajo? Me gusta que revises el código.
     });
   });
 })();
+
 </script>
 </body>
 </html>
