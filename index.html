@@ -73,6 +73,8 @@ h1 { font-size: clamp(46px, 8vw, 88px); line-height: 1; letter-spacing: -.035em;
 .foto { width: 100%; max-width: 300px; height: auto; justify-self: start; align-self: start; margin: -28px 0 0 16px; display: block; -webkit-mask-image: radial-gradient(ellipse 50% 72% at 50% 28%, #000 55%, rgba(0,0,0,.6) 78%, transparent 100%); mask-image: radial-gradient(ellipse 50% 72% at 50% 28%, #000 55%, rgba(0,0,0,.6) 78%, transparent 100%); }
 .namerow { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 20px 24px; margin-bottom: 14px; }
 h1 span { color: var(--accent); }
+.loc { display: flex; align-items: center; gap: 7px; margin: -10px 0 22px; font-size: 14.5px; color: var(--muted); }
+.loc svg { width: 16px; height: 16px; flex: none; }
 .role { font-size: clamp(18px, 2.8vw, 24px); color: var(--accent); margin: 0 0 22px; font-weight: 700; letter-spacing: -.01em; }
 .lead { color: var(--muted); max-width: 36em; margin: 0 0 32px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -309,8 +311,9 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
 /* Movimiento: solo si el usuario no ha pedido reducirlo */
 @media (prefers-reduced-motion: no-preference) {
   /* Entrada de la cabecera */
-  .hero .namerow, .hero .role, .hero .lead, .hero .actions, .hero .foto { animation: entra .55s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .namerow, .hero .role, .hero .loc, .hero .lead, .hero .actions, .hero .foto { animation: entra .55s cubic-bezier(.2,.7,.2,1) both; }
   .hero .role { animation-delay: .1s; }
+  .hero .loc { animation-delay: .14s; }
   .hero .lead { animation-delay: .18s; }
   .hero .actions { animation-delay: .26s; }
   .hero .foto { animation-name: aparece; animation-duration: .9s; animation-delay: .15s; }
@@ -396,6 +399,7 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
           <h1>Ángel<br>Belzunce</h1>
         </div>
         <p class="role">Desarrollador backend</p>
+        <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Huelva, España</p>
         <p class="lead" style="margin-bottom:14px">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma, orientado al desarrollo backend con Java y Spring Boot. Diseño APIs REST seguras y bien estructuradas, con datos consistentes y pruebas automáticas. Completo mi perfil con una app móvil en Flutter y Firebase que diseñé, desarrollé y publiqué en Google Play.</p>
         <p class="lead">Llego al desarrollo tras 17 años gestionando negocios en tres sectores: inmobiliario, agrícola y comercio. De esa etapa traigo autonomía, organización del trabajo y trato directo con clientes.</p>
         <div class="actions">
@@ -446,7 +450,7 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
       <article class="project">
         <div class="n">01</div>
         <div>
-          <div class="ph"><h3>API REST Bancaria</h3><a class="go" href="https://github.com/angelbelzunce/mini-banco">Ver código</a><a class="go alt" data-demo data-title="API REST Bancaria" href="mini-banco-demo.mp4">Ver demo</a></div>
+          <div class="ph"><h3>Mini-Banco · API REST Bancaria</h3><a class="go" href="https://github.com/angelbelzunce/mini-banco">Ver código</a><a class="go alt" data-demo data-title="Mini-Banco · API REST Bancaria" href="mini-banco-demo.mp4">Ver demo</a></div>
           <p>Backend de un banco sencillo con tres microservicios: autenticación, cuentas y notificaciones. Los usuarios inician sesión, hacen transferencias entre cuentas y cada operación genera una notificación.</p>
           <p class="tech">Java · Spring Boot · Spring Security · JWT · PostgreSQL · Kafka · Docker</p>
         </div>
@@ -455,7 +459,7 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; text-alig
       <article class="project">
         <div class="n">02</div>
         <div>
-          <div class="ph"><h3>API REST Gastos Compartidos</h3><a class="go alt" data-demo data-title="API REST Gastos Compartidos" href="gastos-compartidos-demo.mp4">Ver demo</a></div>
+          <div class="ph"><h3>Sharex · API REST Gastos Compartidos</h3><a class="go" href="https://github.com/angelbelzunce/shared-expenses-api">Ver código</a><a class="go alt" data-demo data-title="Sharex · API REST Gastos Compartidos" href="gastos-compartidos-demo.mp4">Ver demo</a></div>
           <p>Permite repartir gastos en grupo: los usuarios crean grupos, invitan a otras personas y registran los pagos de cada miembro.</p>
           <p class="tech">Java · Spring Boot · JPA · PostgreSQL</p>
         </div>
